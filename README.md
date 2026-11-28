@@ -19,13 +19,15 @@ a replay with the guard switched on.
    events in a 2,000-trace sample of SWE-agent trajectories and in MAST-Data. It
    picked "identical rolled-back edit loop" as a candidate and chose a cutoff of 4 after
    inspecting the data. That analysis is summarised in `inputs/ai-agent-failure-census.pdf`.
-2. **Frozen rule.** The definitions and pass criteria below were fixed before the
-   confirmatory sample was analysed. In this repository the extraction code was run on
-   the exploratory sample, spot-checked for parsing bugs (none found, nothing changed),
-   and committed (commit `d7275f7`, "Freeze extraction rule before confirmatory run")
-   before the confirmatory sample was processed.
+2. **Frozen rule.** The definitions and pass criteria were frozen before the seed-7
+   confirmatory sample was drawn. During reimplementation in this repo, three
+   ambiguities in them were resolved (outcome order, line range as part of edit
+   identity, non-writing actions allowed between attempts). This happened after a first
+   confirmatory run by a separate implementation had already produced results. Under
+   these choices, 126 of that run's 128 missed episodes match row for row, and the test
+   passes on all four criteria. See `results/comparison.md`.
 3. **Confirmation on unseen traces (seed 7).** A second 2,000-trace sample, with no
-   row and no trace content shared with the first, is run through the same frozen code.
+   row and no trace content shared with the first, is run through the same code.
 
 ### Data
 
@@ -75,6 +77,9 @@ a replay with the guard switched on.
   unchanged file; the code re-checks it per episode.
 
 ## Results
+
+Exploratory figures in an earlier one-page summary did not reproduce; this repo's
+numbers supersede them (see `results/comparison.md`).
 
 Cutoff tables: `results/cutoff_table_{exploratory,confirmatory}.csv`. Per-episode
 records: `results/episodes_*.jsonl`.
@@ -157,7 +162,8 @@ do something else for those turns, which might cost as much or more.
   in both (different runs of the same issue).
 - **Choices made in the earlier exploratory work**: the cutoff of 4 and the class
   itself were picked after inspecting the exploratory sample. The confirmatory sample
-  is the only clean test here.
+  is the test here, with the caveat in Method step 2: three ambiguities were resolved
+  after an earlier confirmatory run had produced results.
 - **"Existing check" is narrow in this harness.** The only hard stops are context,
   format and cost limits. The rejection message's "do not re-run" text is advice, not
   a check.
