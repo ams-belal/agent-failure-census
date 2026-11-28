@@ -27,7 +27,7 @@ def main() -> None:
         pipeline.main(a.raw, a.samples, a.results, a.which)
     elif a.cmd == "compare":
         from . import compare
-        compare.main(a.results, "inputs")
+        compare.main(a.results, "inputs", a.raw, a.samples)
     elif a.cmd == "show":
         show(a.raw, a.row_id, a.lo, a.hi)
 

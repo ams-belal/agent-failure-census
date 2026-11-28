@@ -1,0 +1,227 @@
+# Failure census of public AI-agent traces: repeated identical edits
+
+Author: Belal (independent). Code: MIT. Data: CC-BY-4.0 (see `DATA_LICENSES.md`).
+
+## Question
+
+In public SWE-agent trajectories, how often does an agent resubmit the same file edit
+after the editor rejected it, leaving the file unchanged? And would one simple guard,
+"block a repeated identical edit on an unchanged file", cover enough of those loops,
+across enough tasks, where the run otherwise failed, to be worth building and testing?
+
+This repository answers only the first part, and only for traces already logged. It
+does not show that the guard would improve task completion or save money. That needs
+a replay with the guard switched on.
+
+## Method
+
+1. **Exploratory census (earlier work, seed 42).** An earlier analysis classified failure
+   events in a 2,000-trace sample of SWE-agent trajectories and in MAST-Data. It
+   picked "identical rolled-back edit loop" as a candidate and chose a cutoff of 4 after
+   inspecting the data. That analysis is summarised in `inputs/ai-agent-failure-census.pdf`.
+2. **Frozen rule.** The definitions and pass criteria below were fixed before the
+   confirmatory sample was analysed. In this repository the extraction code was run on
+   the exploratory sample, spot-checked for parsing bugs (none found, nothing changed),
+   and committed (commit `d7275f7`, "Freeze extraction rule before confirmatory run")
+   before the confirmatory sample was processed.
+3. **Confirmation on unseen traces (seed 7).** A second 2,000-trace sample, with no
+   row and no trace content shared with the first, is run through the same frozen code.
+
+### Data
+
+- `nebius/SWE-agent-trajectories`, revision `68195a1450865274106246d0d0296a1d6807b88e`:
+  80,036 trajectories from SWE-agent driven by Llama 3.1 8B / 70B / 405B fine-tunes,
+  with `target` (whether the generated patch passed the task's tests) and `exit_status`.
+- Row ID = `<parquet file>:<zero-based row>` at that revision. The dataset has no ID
+  column.
+
+### Sampling (`src/census/sampling.py`)
+
+- Proportional by `model_name`, without replacement. Per-model sizes by largest
+  remainder. One `random.Random(seed)`; models in sorted order; rows of a model sorted
+  by (file, row); `rng.sample()`.
+- Exploratory: seed 42 over all 80,036 rows → 8B 101, 70B 1,869, 405B 30 rows; 1,343 tasks.
+- Confirmatory: seed 7 over the 78,036 rows that remain after removing every
+  exploratory row ID and every row whose trajectory is byte-identical to an exploratory
+  one (none were). Same allocation; 1,377 tasks.
+- Asserted: zero overlap by row ID and by sha256 of the full trajectory. Both row-ID
+  lists, with hashes, are in `data/samples/`.
+
+### Frozen definitions (`src/census/extract.py`)
+
+- **Edit**: an agent action that modifies a file. In this harness that is the editor
+  command `edit <start>:<end> … end_of_edit` on the currently open file.
+  **Identical edit**: same target file and same command text (line range and
+  replacement text), comparing after whitespace normalisation only (each whitespace run
+  becomes one space).
+- **Unchanged file**: the observation after the previous identical attempt shows that
+  the edit was not applied. The editor's syntax-check rollback (`Your proposed edit has
+  introduced new syntax error(s)…`), a malformed-command usage message, `No file open`,
+  `cp: cannot stat`, or a shell parse error all count. In addition, no action in
+  between wrote to the file: a `create` of it, a shell write naming it (`>`, `sed -i`,
+  `mv`, `cp`, `rm`, `tee`, …), or a git command that rewrites the tree.
+- **Episode**: a run of identical edits on an unchanged file within one trajectory,
+  i.e. consecutive edit actions, at least 2. Other non-writing actions (open, search,
+  running a script) may occur in between. The guard fires at cutoff *k* when an episode
+  reaches *k* attempts.
+- **Outcome**, checked in this order. *Caught*: after the episode the agent makes an
+  applied, different file modification and the task resolves; or an existing harness
+  check stops the loop (no edit after the episode and the run ended on the format or
+  cost limit). *Missed*: the trajectory ends unresolved, including at the context
+  limit. *Unclear*: otherwise.
+- **Pass at k = 4 only if all hold**: (a) ≥ 40 episodes; (b) ≥ 10 distinct tasks;
+  (c) missed > 50% of caught + missed; (d) one tool shape covers them. (d) holds by
+  construction, since every extracted episode is a repeated identical edit on an
+  unchanged file; the code re-checks it per episode.
+
+## Results
+
+Cutoff tables: `results/cutoff_table_{exploratory,confirmatory}.csv`. Per-episode
+records: `results/episodes_*.jsonl`.
+
+**Confirmatory sample (seed 7), the test:**
+
+| k | episodes | tasks | caught | missed | unclear | missed / (caught+missed) | (a) | (b) | (c) | (d) | overall |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 530 | 291 | 22 | 500 | 8 | 95.8% | pass | pass | pass | pass | pass |
+| 3 | 209 | 151 | 7 | 198 | 4 | 96.6% | pass | pass | pass | pass | pass |
+| **4** | **137** | **115** | **1** | **132** | **4** | **99.2%** | pass | pass | pass | pass | **pass** |
+| 5 | 113 | 98 | 0 | 109 | 4 | 100% | pass | pass | pass | pass | pass |
+| 6 | 102 | 92 | 0 | 98 | 4 | 100% | pass | pass | pass | pass | pass |
+
+**Exploratory sample (seed 42), same code:**
+
+| k | episodes | tasks | caught | missed | unclear | missed / (caught+missed) | overall |
+|---|---|---|---|---|---|---|---|
+| 2 | 540 | 284 | 26 | 508 | 6 | 95.1% | pass |
+| 3 | 212 | 150 | 3 | 205 | 4 | 98.6% | pass |
+| 4 | 142 | 117 | 2 | 136 | 4 | 98.6% | pass |
+| 5 | 119 | 104 | 1 | 115 | 3 | 99.1% | pass |
+| 6 | 106 | 94 | 0 | 103 | 3 | 100% | pass |
+
+Only k = 4 is the frozen test; the other rows are shown for context.
+
+At k = 4, the 137 confirmatory episodes come from 121 trajectories (6.1% of the
+sample). 125 of the 132 missed runs ended at the context limit
+(`exit_context` or `submitted (exit_context)`); 6 submitted a failing patch and 1
+exited early. Each rejection message already tells
+the agent "DO NOT re-run the same failed edit command", so advice in the prompt did
+not stop these loops.
+
+**Compared with the earlier analysis** (`results/comparison.md`, generated): the
+exploratory sampling reproduces exactly (allocation and 1,343 tasks), and all 112
+trajectories in the earlier missed-episode CSV fall inside this repository's
+confirmatory sample. The counts do not reproduce. Exploratory k = 4 is 142 episodes /
+117 tasks / 2-136-4 here versus 121 / 100 / 7-79-35 in the PDF. Confirmatory missed
+episodes are 132 here versus 128 in the CSV (126 matched). The comparison file lists
+each difference, with an explanation where a computed check supports one; the PDF's
+outcome split and k = 3 figures remain unexplained.
+
+## Waste estimate (confirmatory, missed episodes at k = 4)
+
+What the logs contain *after* the fourth identical attempt: agent turns, and characters
+of all messages (agent and environment). Tokens are an **estimate** (characters ÷ 4),
+not tokenizer counts. `results/waste_summary.json`; per-episode rows in
+`results/missed_episodes_cutoff4.csv`.
+
+| | median | total | range |
+|---|---|---|---|
+| Agent turns | 17.5 | 2,708 | 1 – 94 |
+| Characters | 58,594 | 7,476,518 | 2,252 – 112,369 |
+| Tokens (estimate, chars/4) | ≈ 14,649 | ≈ 1.87 M | ≈ 563 – 28,092 |
+
+132 episodes in 116 trajectories. Some trajectories hold more than one episode, so
+their remaining segments overlap. Counting each overlapping segment once gives 2,426
+turns and 6,779,849 characters (≈ 1.69 M tokens, estimate).
+
+This is the size of the logged tail, not a saving. With the guard on, the agent would
+do something else for those turns, which might cost as much or more.
+
+## Limitations
+
+- **Models**: Llama 3.1 fine-tunes only (8B, 70B, 405B; 70B is 93% of rows). Other
+  models may loop more or less.
+- **One harness**: SWE-agent with an editor that lints each edit and reverts rejected
+  ones. That rollback is what makes "unchanged file" observable here, and it is also
+  what makes this loop so common. Harnesses that apply broken edits behave differently.
+- **Extraction recall is unmeasured.** Only editor `edit` commands are candidate
+  edits. Loops of shell writes, or of `create`, are not counted. Running a script
+  between attempts is assumed not to change the target; a script that rewrites the
+  target would be missed by the write check.
+- **Precision is checked only automatically.** `results/audit.md` lists 20 random
+  confirmatory episodes for a manual spot-check that has **not** been done.
+- **Task-completion gains and real savings are unmeasured.** Blocking the fourth
+  attempt might let some runs recover, or might not. Measuring that needs a replay of
+  these tasks with the guard on.
+- **Samples share tasks.** The two samples share no trajectories, but 690 tasks appear
+  in both (different runs of the same issue).
+- **Choices made in the earlier exploratory work**: the cutoff of 4 and the class
+  itself were picked after inspecting the exploratory sample. The confirmatory sample
+  is the only clean test here.
+- **"Existing check" is narrow in this harness.** The only hard stops are context,
+  format and cost limits. The rejection message's "do not re-run" text is advice, not
+  a check.
+
+## Not a new idea
+
+Blocking or flagging repeated actions is not novel. Agent frameworks already ship
+loop or stuck detectors and step limits (for example, OpenHands has a stuck-loop
+detector, and most frameworks cap the number of steps or turns). This repository
+only measures how often one narrow, deterministic version of that check would have
+fired in one public trace set, and what was logged after it would have fired.
+
+## MAST-Data (exploratory, not reproduced here)
+
+The earlier analysis also ran an exploratory census of MAST-Data (`mcemri/MAST-Data`,
+revision `95118ac`): 1,642 rows, 1,537 unique logs, 14 trace labels; frameworks AG2,
+AppWorld, ChatDev, HyperAgent, Magentic, MetaGPT and OpenManus. It found 13 failure
+classes. None met the same kind of pass test: the largest classes were mostly caught,
+e.g. missing Python module 82 events, 76 / 4 / 2 caught/missed/unclear. The one
+mostly-missed class, missing valid Python handoff (0 / 24 / 0), had 24 events, below
+the 40 threshold. That result is **exploratory and is not reproduced in this
+repository**; see `inputs/ai-agent-failure-census.pdf`.
+
+## Reproduce
+
+Requirements: Python ≥ 3.10, `curl`, `shasum`, `make`, ~1.2 GB free disk.
+
+```sh
+git clone <this repo> agent-failure-census
+cd agent-failure-census
+make all
+```
+
+`make all` creates `.venv` with the pinned `pyarrow`, downloads the 12 parquet shards
+at the pinned revision and checks their sha256 (`scripts/shards.sha256`), and builds
+the row index. It then draws both samples (asserting zero overlap), runs extraction on
+both, writes all files in `results/`, regenerates `results/comparison.md`, and finally
+runs `git diff --exit-code` on `data/samples/` and `results/` to confirm the outputs
+match the committed ones. On the author's machine the run took about 7 minutes, almost
+all of it download; processing takes under a minute.
+
+Individual steps: `make data`, `make samples`, `make results`, `make compare`.
+To read an episode: `make show ROW=train-00005-of-00012.parquet:1691 FROM=92 TO=100`.
+
+## Files
+
+```
+src/census/sampling.py     row index, proportional sampling, overlap assertions
+src/census/extract.py      edit parsing, episode extraction, outcome labels
+src/census/pipeline.py     cutoff tables, missed-episode CSV, waste, audit list
+src/census/compare.py      results/comparison.md
+data/samples/              row IDs (+ trace sha256) of both samples, sampling summary
+results/                   cutoff tables, episodes, missed_episodes_cutoff4.csv,
+                           waste_summary.json, comparison.md, audit.md
+                           (*_exploratory files: same outputs for seed 42)
+inputs/                    the earlier one-page PDF and missed-episode CSV
+```
+
+## Citation and credits
+
+- SWE-agent trajectories: Nebius, `nebius/SWE-agent-trajectories` on Hugging Face,
+  revision `68195a1450865274106246d0d0296a1d6807b88e`, CC-BY-4.0.
+- MAST-Data: Cemri et al., "Why Do Multi-Agent LLM Systems Fail?", NeurIPS 2025;
+  `mcemri/MAST-Data` on Hugging Face, CC-BY-4.0.
+
+Full credits in `DATA_LICENSES.md`. To cite this repository: Belal, *Failure census of
+public AI-agent traces: repeated identical edits*, 2026, GitHub.
