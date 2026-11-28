@@ -1,0 +1,6 @@
+cutoff_k,episodes,distinct_tasks,trajectories,caught,missed,unclear,missed_share_of_caught_plus_missed,missed_share_of_all_episodes,a_episodes_ge_40,b_tasks_ge_10,c_missed_share_gt_50pct,d_one_tool_shape,overall
+2,540,284,316,26,508,6,0.9513,0.9407,pass,pass,pass,pass,pass
+3,212,150,161,3,205,4,0.9856,0.967,pass,pass,pass,pass,pass
+4,142,117,125,2,136,4,0.9855,0.9577,pass,pass,pass,pass,pass
+5,119,104,110,1,115,3,0.9914,0.9664,pass,pass,pass,pass,pass
+6,106,94,100,0,103,3,1.0,0.9717,pass,pass,pass,pass,pass

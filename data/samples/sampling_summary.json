@@ -1,0 +1,36 @@
+{
+  "population_rows": 80036,
+  "population_by_model": {
+    "swe-agent-llama-405b": 1191,
+    "swe-agent-llama-70b": 74792,
+    "swe-agent-llama-8b": 4053
+  },
+  "population_rows_with_duplicate_content": 0,
+  "exploratory": {
+    "seed": 42,
+    "rows": 2000,
+    "by_model": {
+      "swe-agent-llama-70b": 1869,
+      "swe-agent-llama-8b": 101,
+      "swe-agent-llama-405b": 30
+    },
+    "distinct_tasks": 1343,
+    "distinct_contents": 2000
+  },
+  "confirmatory": {
+    "seed": 7,
+    "rows": 2000,
+    "by_model": {
+      "swe-agent-llama-70b": 1869,
+      "swe-agent-llama-8b": 101,
+      "swe-agent-llama-405b": 30
+    },
+    "pool_rows": 78036,
+    "pool_rows_removed_for_duplicate_content_only": 0,
+    "distinct_tasks": 1377,
+    "distinct_contents": 2000
+  },
+  "overlap_row_ids": 0,
+  "overlap_trace_content": 0,
+  "tasks_in_both_samples": 690
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "missed episodes at cutoff 4; text logged after the fourth identical attempt",
+  "missed_episodes": 136,
+  "trajectories": 120,
+  "agent_turns": {
+    "median": 16.0,
+    "total": 2750,
+    "min": 1,
+    "max": 174
+  },
+  "characters": {
+    "median": 59219.0,
+    "total": 7600552,
+    "min": 1795,
+    "max": 117695
+  },
+  "tokens_ESTIMATE_chars_div_4": {
+    "median": 14804.75,
+    "total": 1900138.0,
+    "min": 448.75,
+    "max": 29423.75
+  },
+  "deduplicated_total_counting_overlaps_once": {
+    "agent_turns": 2532,
+    "characters": 6989545,
+    "tokens_ESTIMATE_chars_div_4": 1747386.25
+  },
+  "note": "Tokens are an estimate (characters / 4), not tokenizer counts. This is text the agent produced or received after the guard would have fired; it is not a measured saving. Savings need a replay with the guard on."
+}

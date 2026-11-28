@@ -1,0 +1,137 @@
+dataset_revision,parquet_file,row_zero_based,task_id,model,target_file,first_attempt_message_index_zero_based,fourth_attempt_message_index_zero_based,identical_attempts,exit_status,remaining_logged_agent_turns,remaining_logged_characters,estimated_remaining_tokens_chars_div_4
+68195a1450865274106246d0d0296a1d6807b88e,train-00000-of-00012.parquet,747,networkx__networkx-7024,swe-agent-llama-8b,/networkx/networkx/utils/backends.py,32,38,30,submitted (exit_context),26,64454,16114
+68195a1450865274106246d0d0296a1d6807b88e,train-00000-of-00012.parquet,976,ppizarror__pygame-menu-357,swe-agent-llama-8b,/pygame-menu/reproduce.py,48,54,31,submitted (exit_context),27,56295,14074
+68195a1450865274106246d0d0296a1d6807b88e,train-00000-of-00012.parquet,5552,hamcrest__PyHamcrest-129,swe-agent-llama-70b,/PyHamcrest/src/hamcrest/core/core/raises.py,18,24,4,submitted (exit_context),18,81718,20430
+68195a1450865274106246d0d0296a1d6807b88e,train-00000-of-00012.parquet,5552,hamcrest__PyHamcrest-129,swe-agent-llama-70b,/PyHamcrest/src/hamcrest/core/core/raises.py,28,34,17,submitted (exit_context),13,59020,14755
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,2133,google__mobly-194,swe-agent-llama-70b,/mobly/mobly/controllers/android_device.py,12,18,20,exit_context,16,81968,20492
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,2980,Melevir__cognitive_complexity-17,swe-agent-llama-70b,/cognitive_complexity/cognitive_complexity/utils/ast.py,30,36,37,exit_context,33,68518,17130
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,3162,asottile__pyupgrade-243,swe-agent-llama-70b,/pyupgrade/pyupgrade.py,20,26,4,submitted (exit_context),20,76727,19182
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,3162,asottile__pyupgrade-243,swe-agent-llama-70b,/pyupgrade/pyupgrade.py,38,44,15,submitted (exit_context),11,42394,10598
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,5131,pydantic__pydantic-3473,swe-agent-llama-405b,/pydantic/pydantic/utils.py,40,46,35,submitted (exit_context),31,64697,16174
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,5184,pydantic__pydantic-4093,swe-agent-llama-70b,/pydantic/pydantic/main.py,28,34,23,submitted (exit_context),19,78983,19746
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,5355,serge-sans-paille__gast-50,swe-agent-llama-70b,/gast/gast/gast.py,56,62,4,submitted (exit_context),8,22541,5635
+68195a1450865274106246d0d0296a1d6807b88e,train-00001-of-00012.parquet,5365,serge-sans-paille__gast-50,swe-agent-llama-70b,/gast/gast/gast.py,34,40,27,submitted (exit_context),23,65205,16301
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,679,akolar__ogn-lib-18,swe-agent-llama-70b,/ogn-lib/ogn_lib/parser.py,10,16,41,exit_context,37,92574,23144
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,845,datosgobar__pydatajson-125,swe-agent-llama-70b,/pydatajson/tests/test_federation.py,14,20,16,submitted (exit_context),12,68328,17082
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,1737,reframe-hpc__reframe-2931,swe-agent-llama-70b,/reframe/reframe/frontend/cli.py,12,22,5,submitted,3,5503,1376
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,2535,iterative__dvc-2462,swe-agent-llama-70b,/dvc/dvc/stage.py,34,40,20,exit_context,16,70655,17664
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,2938,pydantic__pydantic-610,swe-agent-llama-70b,/pydantic/reproduce.py,34,40,62,submitted (exit_context),58,106256,26564
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,3379,Textualize__textual-441,swe-agent-llama-70b,/textual/src/textual/color.py,38,44,5,submitted (exit_context),39,55450,13862
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,3984,mjs__imapclient-277,swe-agent-llama-70b,/imapclient/imapclient/imapclient.py,14,34,6,exit_context,11,44169,11042
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,4037,oasis-open__cti-python-stix2-354,swe-agent-llama-70b,/cti-python-stix2/stix2/custom.py,32,38,5,exit_context,1,10557,2639
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,4369,sendgrid__sendgrid-python-233,swe-agent-llama-70b,/sendgrid-python/sendgrid/helpers/mail/mail.py,42,48,32,submitted (exit_context),28,87222,21806
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,4519,tonioo__sievelib-97,swe-agent-llama-70b,/sievelib/reproduce.py,8,14,84,exit_context,80,105482,26370
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,4789,airspeed-velocity__asv-733,swe-agent-llama-70b,/asv/asv/util.py,12,18,45,exit_context,41,85690,21422
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,5682,pydantic__pydantic-4187,swe-agent-llama-70b,/pydantic/pydantic/utils.py,28,34,41,submitted (exit_context),37,67710,16928
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,6025,wookayin__gpustat-28,swe-agent-llama-70b,/gpustat/gpustat.py,14,20,17,submitted (exit_context),13,60515,15129
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,6512,iterative__dvc-5484,swe-agent-llama-70b,/dvc/dvc/ignore.py,44,50,4,submitted,5,18929,4732
+68195a1450865274106246d0d0296a1d6807b88e,train-00002-of-00012.parquet,6600,mjs__imapclient-244,swe-agent-llama-8b,/imapclient/imapclient/response_types.py,18,24,35,submitted (exit_context),31,91481,22870
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,548,Sage-Bionetworks__challengeutils-247,swe-agent-llama-70b,/challengeutils/challengeutils/submission.py,12,18,25,exit_context,21,83591,20898
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,969,iterative__dvc-4031,swe-agent-llama-70b,/dvc/reproduce_bug.py,14,20,5,early_exit,40,28635,7159
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,1267,pybel__pybel-385,swe-agent-llama-70b,/pybel/src/pybel/struct/graph.py,20,26,12,exit_context,8,47016,11754
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,1440,pydantic__pydantic-5126,swe-agent-llama-70b,/pydantic/pydantic/class_validators.py,18,24,6,submitted (exit_context),29,71295,17824
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,1481,pydantic__pydantic-824,swe-agent-llama-70b,/pydantic/pydantic/schema.py,16,22,14,exit_context,10,82884,20721
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,1850,cekit__cekit-532,swe-agent-llama-70b,/cekit/cekit/generator/osbs.py,10,16,39,exit_context,35,97510,24378
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,1878,cekit__cekit-532,swe-agent-llama-70b,/cekit/cekit/tools.py,40,46,11,submitted (exit_context),7,38822,9706
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,2267,marshmallow-code__webargs-541,swe-agent-llama-70b,/webargs/src/webargs/core.py,10,16,8,submitted,11,33850,8462
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,3257,django__asgiref-320,swe-agent-llama-8b,/asgiref/asgiref/sync.py,22,28,12,exit_context,8,66184,16546
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,3358,iterative__dvc-2254,swe-agent-llama-70b,/dvc/dvc/command/run.py,36,42,27,submitted (exit_context),23,76751,19188
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,3524,kerrickstaley__genanki-89,swe-agent-llama-70b,/genanki/genanki/note.py,6,12,27,exit_context,23,77411,19353
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,4294,awdeorio__mailmerge-60,swe-agent-llama-8b,/mailmerge/mailmerge/utils.py,56,62,4,submitted (exit_context),16,42790,10698
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,5031,pvlib__pvlib-python-1073,swe-agent-llama-70b,/pvlib-python/pvlib/modelchain.py,20,26,4,submitted (exit_context),4,39315,9829
+68195a1450865274106246d0d0296a1d6807b88e,train-00003-of-00012.parquet,5360,PEtab-dev__libpetab-python-235,swe-agent-llama-70b,/libpetab-python/test_flatten.py,76,82,12,submitted (exit_context),8,20376,5094
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,1213,pydantic__pydantic-2479,swe-agent-llama-70b,/pydantic/pydantic/main.py,52,58,30,submitted (exit_context),26,54860,13715
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,1577,WPI-MMR__gym_solo-38,swe-agent-llama-70b,/gym_solo/gym_solo/core/termination.py,8,18,5,exit_context,28,78207,19552
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,1577,WPI-MMR__gym_solo-38,swe-agent-llama-70b,/gym_solo/gym_solo/core/termination.py,30,42,12,exit_context,16,46136,11534
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,1750,asottile__yesqa-4,swe-agent-llama-70b,/yesqa/yesqa.py,114,120,5,submitted (exit_context),1,4094,1024
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,2207,iterative__dvc-3891,swe-agent-llama-70b,/dvc/dvc/command/plots.py,18,24,4,submitted (exit_context),16,77184,19296
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,4566,tobymao__sqlglot-2377,swe-agent-llama-70b,/sqlglot/sqlglot/parser.py,42,48,13,submitted (exit_context),9,31113,7778
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,5008,codingedward__flask-sieve-31,swe-agent-llama-70b,/flask-sieve/flask_sieve/validator.py,42,66,9,submitted (exit_context),23,44774,11194
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,5069,dotmesh-io__dotscience-python-37,swe-agent-llama-70b,/dotscience-python/dotscience/__init__.py,22,28,18,exit_context,14,60508,15127
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,5084,dotmesh-io__dotscience-python-37,swe-agent-llama-70b,/dotscience-python/dotscience/__init__.py,30,44,7,submitted (exit_context),11,34012,8503
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,5814,pydantic__pydantic-6586,swe-agent-llama-70b,/pydantic/deque_wrapper.py,72,78,40,submitted (exit_context),36,58763,14691
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,6525,barrust__pyspellchecker-87,swe-agent-llama-405b,/pyspellchecker/spellchecker/spellchecker.py,20,26,27,submitted (exit_context),51,87438,21860
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,6525,barrust__pyspellchecker-87,swe-agent-llama-405b,/pyspellchecker/spellchecker/spellchecker.py,76,82,16,submitted (exit_context),23,38551,9638
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,6525,barrust__pyspellchecker-87,swe-agent-llama-405b,/pyspellchecker/spellchecker/spellchecker.py,110,116,4,submitted (exit_context),6,9403,2351
+68195a1450865274106246d0d0296a1d6807b88e,train-00004-of-00012.parquet,6525,barrust__pyspellchecker-87,swe-agent-llama-405b,/pyspellchecker/spellchecker/spellchecker.py,120,126,5,submitted (exit_context),1,1795,449
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,446,matthewwardrop__formulaic-11,swe-agent-llama-70b,/formulaic/formulaic/materializers/base.py,50,56,17,submitted (exit_context),13,39572,9893
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,700,sqlfluff__sqlfluff-2907,swe-agent-llama-70b,/sqlfluff/src/sqlfluff/core/templaters/jinja.py,26,32,19,submitted (exit_context),15,71820,17955
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,1123,deppen8__pandas-vet-42,swe-agent-llama-70b,/pandas-vet/check_operators.py,14,20,10,submitted (exit_context),6,37608,9402
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,1203,ebroecker__canmatrix-479,swe-agent-llama-70b,/canmatrix/src/canmatrix/formats/sym.py,12,18,23,exit_context,19,91285,22821
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,1839,pypa__hatch-422,swe-agent-llama-8b,/hatch/src/hatch/cli/version/__init__.py,18,24,32,submitted (exit_context),28,91812,22953
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,2831,iterative__dvc-2427,swe-agent-llama-70b,/dvc/dvc/repo/add.py,6,12,15,exit_context,11,89419,22355
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,4052,google__mobly-17,swe-agent-llama-70b,/mobly/mobly/logger.py,22,28,35,exit_context,31,70711,17678
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,4056,google__mobly-17,swe-agent-llama-70b,/mobly/tests/mobly/utils_test.py,34,40,19,exit_context,15,63944,15986
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,4384,pydantic__pydantic-2066,swe-agent-llama-70b,/opt/conda/envs/pydantic/lib/python3.9/dataclasses.py,34,40,4,submitted,5,4193,1048
+68195a1450865274106246d0d0296a1d6807b88e,train-00005-of-00012.parquet,4484,pystorm__pystorm-31,swe-agent-llama-70b,/pystorm/pystorm/bolt.py,12,18,44,exit_context,40,88400,22100
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,172,iterative__dvc-3156,swe-agent-llama-70b,/dvc/dvc/command/data_sync.py,74,80,7,early_exit,3,6708,1677
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,431,pydantic__pydantic-4012,swe-agent-llama-405b,/pydantic/pydantic/utils.py,28,34,25,submitted (exit_context),21,71190,17798
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,455,pydantic__pydantic-4012,swe-agent-llama-70b,/pydantic/is_valid_identifier.py,54,60,178,submitted (exit_context),174,93177,23294
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,711,sciunto-org__python-bibtexparser-425,swe-agent-llama-70b,/python-bibtexparser/bibtexparser/library.py,52,94,5,submitted (exit_context),7,14764,3691
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,782,streamlink__streamlink-2010,swe-agent-llama-8b,/streamlink/src/streamlink/plugins/schoolism.py,16,22,15,submitted (exit_context),11,85520,21380
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,1922,lebrice__SimpleParsing-51,swe-agent-llama-70b,/SimpleParsing/simple_parsing/wrappers/field_wrapper.py,36,42,8,submitted (exit_context),9,39629,9907
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,2179,warpnet__salt-lint-206,swe-agent-llama-70b,/salt-lint/test_rule210.py,4,10,5,submitted,11,15728,3932
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,2265,Netuitive__netuitive-statsd-14,swe-agent-llama-8b,/netuitive-statsd/libs/statsd/parser.py,54,60,10,submitted (exit_context),6,27882,6970
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,2769,maxfischer2781__asyncstdlib-108,swe-agent-llama-8b,/asyncstdlib/asyncstdlib/itertools.py,32,38,26,submitted (exit_context),37,76459,19115
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,2897,networkx__networkx-5903,swe-agent-llama-8b,/networkx/networkx/relabel.py,24,30,16,submitted (exit_context),12,57660,14415
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,2920,networkx__networkx-5903,swe-agent-llama-8b,/networkx/networkx/relabel.py,28,34,40,submitted (exit_context),36,70128,17532
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3001,paver__paver-174,swe-agent-llama-70b,/paver/paver/tasks.py,30,36,4,submitted (exit_context),21,80033,20008
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3001,paver__paver-174,swe-agent-llama-70b,/paver/paver/tasks.py,40,46,5,submitted (exit_context),16,61800,15450
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3001,paver__paver-174,swe-agent-llama-70b,/paver/paver/tasks.py,50,56,15,submitted (exit_context),11,42680,10670
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3516,zalando-stups__pierone-cli-33,swe-agent-llama-8b,/pierone-cli/setup.py,70,76,15,submitted (exit_context),11,23045,5761
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3564,DCC-Lab__RayTracing-192,swe-agent-llama-70b,/RayTracing/raytracing/imagingpath.py,34,46,13,submitted (exit_context),30,73131,18283
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3649,NeuralEnsemble__python-neo-1297,swe-agent-llama-70b,/python-neo/neo/io/__init__.py,24,30,8,submitted (exit_context),4,41624,10406
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3789,asottile__pyupgrade-380,swe-agent-llama-70b,/pyupgrade/pyupgrade.py,16,22,46,exit_context,42,77742,19436
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,3892,coady__multimethod-26,swe-agent-llama-70b,/multimethod/multimethod/__init__.py,34,40,21,submitted (exit_context),17,60979,15245
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,4023,iterative__dvc-3296,swe-agent-llama-70b,/dvc/dvc/command/add.py,28,34,33,submitted (exit_context),29,109649,27412
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,4618,pydantic__pydantic-3946,swe-agent-llama-70b,/pydantic/pydantic/main.py,38,44,8,exit_context,8,49186,12296
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,4716,python-trio__trio-502,swe-agent-llama-70b,/trio/trio/_path.py,32,38,4,exit_context,2,19597,4899
+68195a1450865274106246d0d0296a1d6807b88e,train-00006-of-00012.parquet,5828,leonardbinet__lighttree-12,swe-agent-llama-70b,/lighttree/lighttree/tree.py,12,18,14,exit_context,10,74690,18672
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,6,Clarifai__clarifai-python-228,swe-agent-llama-70b,/clarifai-python/clarifai/utils/logging.py,6,12,5,submitted,6,15146,3786
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,1990,koaning__clumper-53,swe-agent-llama-70b,/clumper/clumper/clump.py,10,16,4,submitted,10,29073,7268
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,1990,koaning__clumper-53,swe-agent-llama-70b,/clumper/clumper/clump.py,18,24,4,submitted,6,21724,5431
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,2745,zheller__flake8-quotes-46,swe-agent-llama-70b,/flake8-quotes/import_test.py,28,34,4,submitted (exit_context),9,37427,9357
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,5302,omni-us__jsonargparse-468,swe-agent-llama-70b,/jsonargparse/jsonargparse/_signatures.py,16,22,4,submitted (exit_context),13,76362,19090
+68195a1450865274106246d0d0296a1d6807b88e,train-00007-of-00012.parquet,5670,reframe-hpc__reframe-2544,swe-agent-llama-8b,/reframe/reframe/frontend/testgenerators.py,68,74,17,submitted (exit_context),13,32401,8100
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,2173,iterative__dvc-3351,swe-agent-llama-70b,/dvc/dvc/command/ls.py,56,62,27,submitted (exit_context),23,67206,16802
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,2824,pydantic__pydantic-3642,swe-agent-llama-405b,/pydantic/pydantic/main.py,28,34,21,submitted (exit_context),17,66111,16528
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,3017,sloria__sphinx-issues-67,swe-agent-llama-70b,/sphinx-issues/sphinx_issues.py,28,34,5,exit_context,1,9939,2485
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,3244,QualiSystems__cloudshell-networking-juniper-48,swe-agent-llama-70b,/cloudshell-networking-juniper/cloudshell/networking/juniper/autoload/juniper_snmp_autoload.py,14,20,30,exit_context,26,76414,19104
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,4339,pypa__build-318,swe-agent-llama-70b,/build/src/build/__main__.py,32,56,7,submitted (exit_context),15,33600,8400
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,5380,pydantic__pydantic-2149,swe-agent-llama-70b,/pydantic/pydantic/validators.py,28,34,8,submitted (exit_context),26,84821,21205
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,5380,pydantic__pydantic-2149,swe-agent-llama-70b,/pydantic/pydantic/validators.py,60,66,14,submitted (exit_context),10,39790,9948
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,5670,zopefoundation__RestrictedPython-272,swe-agent-llama-70b,/RestrictedPython/src/RestrictedPython/compile.py,98,104,31,submitted (exit_context),27,50031,12508
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,6239,dwavesystems__dimod-331,swe-agent-llama-70b,/dimod/dimod/binary_quadratic_model.py,18,36,4,exit_context,1,3208,802
+68195a1450865274106246d0d0296a1d6807b88e,train-00008-of-00012.parquet,6596,iterative__dvc-7618,swe-agent-llama-70b,/dvc/dvc/repo/add.py,26,32,47,exit_context,43,88236,22059
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,655,pylint-dev__astroid-1903,swe-agent-llama-70b,/astroid/astroid/brain/brain_builtin_inference.py,14,20,25,early_exit,21,55563,13891
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,910,NCAS-CMS__cfdm-220,swe-agent-llama-70b,/cfdm/cfdm/data/data.py,48,54,8,submitted (exit_context),4,37684,9421
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,1014,allo-media__text2num-77,swe-agent-llama-70b,/text2num/text_to_num/parsers.py,22,28,18,submitted (exit_context),14,61460,15365
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,1599,matthewwardrop__formulaic-43,swe-agent-llama-70b,/formulaic/formulaic/transforms/encode_categorical.py,54,60,18,submitted (exit_context),14,45429,11357
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,2053,spatial-image__spatial-image-20,swe-agent-llama-70b,/spatial-image/spatial_image.py,38,44,8,submitted (exit_context),4,11521,2880
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,2082,stfc__fparser-414,swe-agent-llama-70b,/fparser/src/fparser/common/base_classes.py,48,54,20,submitted (exit_context),16,59200,14800
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,2824,pydantic__pydantic-3907,swe-agent-llama-70b,/pydantic/pydantic/main.py,20,26,4,submitted (exit_context),42,85802,21450
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,3127,ARMmbed__greentea-250,swe-agent-llama-70b,/greentea/mbed_greentea/mbed_target_info.py,14,20,19,exit_context,15,77280,19320
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,3342,collective__icalendar-559,swe-agent-llama-70b,/icalendar/src/icalendar/cal.py,46,52,22,submitted (exit_context),18,49356,12339
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,3589,iterative__dvc-7970,swe-agent-llama-70b,/dvc/dvc/commands/gc.py,60,66,4,exit_context,13,27509,6877
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,3592,iterative__dvc-7970,swe-agent-llama-70b,/dvc/dvc/commands/gc.py,26,32,22,early_exit,18,52758,13190
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,4067,pydantic__pydantic-891,swe-agent-llama-70b,/pydantic/pydantic/main.py,26,32,6,submitted (exit_context),4,49411,12353
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,5920,airspeed-velocity__asv-681,swe-agent-llama-8b,/asv/asv/util.py,30,36,7,submitted (exit_context),29,79829,19957
+68195a1450865274106246d0d0296a1d6807b88e,train-00009-of-00012.parquet,5920,airspeed-velocity__asv-681,swe-agent-llama-8b,/asv/asv/util.py,44,50,26,submitted (exit_context),22,60192,15048
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,961,NCAS-CMS__cfdm-269,swe-agent-llama-70b,/cfdm/cfdm/read_write/netcdf/netcdfread.py,36,42,29,submitted (exit_context),33,70022,17506
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,961,NCAS-CMS__cfdm-269,swe-agent-llama-70b,/cfdm/cfdm/read_write/netcdf/netcdfread.py,94,100,8,submitted (exit_context),4,8704,2176
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,1761,pydantic__pydantic-1125,swe-agent-llama-70b,/pydantic/reproduce.py,16,22,59,submitted (exit_context),55,112090,28022
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,2996,tobymao__sqlglot-2021,swe-agent-llama-70b,/sqlglot/sqlglot/parser.py,80,86,4,submitted (exit_context),5,17603,4401
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,4547,reframe-hpc__reframe-3070,swe-agent-llama-70b,/reframe/reframe/frontend/cli.py,34,40,8,exit_context,19,51379,12845
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,4547,reframe-hpc__reframe-3070,swe-agent-llama-70b,/reframe/reframe/frontend/cli.py,54,60,13,exit_context,9,24354,6088
+68195a1450865274106246d0d0296a1d6807b88e,train-00010-of-00012.parquet,5794,geopandas__geopandas-2542,swe-agent-llama-70b,/geopandas/geopandas/array.py,16,22,9,submitted (exit_context),5,41613,10403
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,1224,deepchem__deepchem-2979,swe-agent-llama-8b,/deepchem/deepchem/feat/graph_data.py,30,36,4,submitted (exit_context),8,37051,9263
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,1224,deepchem__deepchem-2979,swe-agent-llama-8b,/deepchem/deepchem/feat/graph_data.py,38,44,8,submitted (exit_context),4,18588,4647
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,2150,scrapy__w3lib-136,swe-agent-llama-70b,/w3lib/w3lib/url.py,34,40,27,exit_context,23,63388,15847
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,2800,iterative__dvc-5126,swe-agent-llama-70b,/dvc/dvc/command/config.py,6,12,11,submitted (exit_context),55,117695,29424
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,2800,iterative__dvc-5126,swe-agent-llama-70b,/dvc/dvc/command/config.py,44,50,6,submitted (exit_context),36,74879,18720
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,2800,iterative__dvc-5126,swe-agent-llama-70b,/dvc/dvc/command/config.py,56,62,4,submitted (exit_context),30,60997,15249
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,4838,tlsfuzzer__python-ecdsa-281,swe-agent-llama-70b,/python-ecdsa/src/ecdsa/keys.py,26,32,40,submitted (exit_context),36,87552,21888
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,5305,boxed__mutmut-228,swe-agent-llama-70b,/mutmut/mutmut/__main__.py,14,20,13,submitted (exit_context),9,58194,14548
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,5312,boxed__mutmut-228,swe-agent-llama-70b,/mutmut/mutmut/__main__.py,22,28,7,exit_context,16,59238,14810
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,5327,ebmdatalab__datalab-pandas-29,swe-agent-llama-8b,/datalab-pandas/ebmdatalab/bq.py,12,18,47,exit_context,43,82216,20554
+68195a1450865274106246d0d0296a1d6807b88e,train-00011-of-00012.parquet,5819,mirumee__ariadne-565,swe-agent-llama-70b,/ariadne/ariadne/contrib/federation/schema.py,28,34,12,submitted (exit_context),8,42432,10608
