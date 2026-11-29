@@ -28,6 +28,8 @@ a replay with the guard switched on.
    confirmatory run by a separate implementation had already produced results. Under
    these choices, 126 of that run's 128 missed episodes match row for row, and the test
    passes on all four criteria. See `results/comparison.md`.
+   Commit author metadata was rewritten on 29 Nov 2026 to change the name and email only;
+   commit contents and dates are unchanged.
 3. **Confirmation on unseen traces (seed 7).** A second 2,000-trace sample, with no
    row and no trace content shared with the first, is run through the same code.
 
