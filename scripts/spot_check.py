@@ -234,7 +234,7 @@ def episode_section(a: dict, rec: dict, data: dict) -> str:
             L.append("")
             L.append("> **Boundary check:** the nearest earlier edit is the same command, and its "
                      "observation is not a recognised not-applied marker (for example "
-                     "`EXECUTION TIMED OUT`). Under the frozen rule this ends the earlier run; see "
+                     "`EXECUTION TIMED OUT`). Under the frozen rule this ends the earlier detected episode; see "
                      "`review/adjudication.md` (timeout boundary).")
     else:
         L.append("**Nearest earlier edit:** none")

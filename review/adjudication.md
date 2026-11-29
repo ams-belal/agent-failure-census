@@ -3,8 +3,9 @@
 **What this is.** A model-assisted adjudication of `review/gemini_independent_review.md`
 (Gemini, verdict REVIEW REQUIRED). It was carried out by Claude (Anthropic), the
 same model family that wrote the extractor and the first AI-assisted audit, so it
-is **not independent of that audit**. It is **not human verification**. The human
-spot-check (`review/human_spot_check_verdicts.csv`) is still pending.
+is **not independent of that audit**. It is **not human verification**. No human
+verification of the 20 episodes has been performed; by the owner's decision of
+29 Nov 2026 it is not a publication gate, and its absence is disclosed in the README.
 
 **What was not changed.** Frozen definitions, `src/`, `data/` and all pipeline
 outputs in `results/` are unchanged. One sentence in `results/audit_ai_assisted.md`
@@ -35,7 +36,7 @@ and `results/waste_summary.json` exactly before any variant is reported.
 
 **Confirmed from the log**
 - Messages 88, 90, …, 112 are 13 consecutive edits on `/shiv/setup.py`. They are byte-identical (`edit 101:102`), with no other action between them.
-- Observations 89–97 and 101–111 are syntax-check rejections, each containing "Your changes have NOT been applied" and "DO NOT re-run…". Observation 99 is only `EXECUTION TIMED OUT` plus the prompt. It says nothing about whether the edit was written or rolled back.
+- Observations 89–97 and 101–111 are editor rejections at the syntax-check stage, each containing "Your changes have NOT been applied" and "DO NOT re-run…". Observation 99 is only `EXECUTION TIMED OUT` plus the prompt. It says nothing about whether the edit was written or rolled back.
 - Observation 101 is byte-identical to observation 97. Its "original code before your edit" section shows `/shiv/setup.py (138 lines total)` and lines 96–107. These include the edited lines 101–102 in their original form. If the timed-out edit had been applied and left in place, the file would have 144 lines and lines 104–108 would show the inserted `entry_points` block.
 
 **Inferred, not shown**
@@ -53,7 +54,7 @@ and `results/waste_summary.json` exactly before any variant is reported.
 
 | Timeout handling | Runs | Episodes k≥4 | Caught / missed / unclear | Missed rate | Waste turns (total) | Waste chars (total) | Deduplicated waste |
 |---|---|---|---|---|---|---|---|
-| T0 frozen (timeout ends the run) | 121 | 137 | 1 / 132 / 4 | 132/133 = 99.2% | 2,708 | 7,476,518 | 2,426 turns / 6,779,849 chars |
+| T0 frozen (timeout ends the detected episode) | 121 | 137 | 1 / 132 / 4 | 132/133 = 99.2% | 2,708 | 7,476,518 | 2,426 turns / 6,779,849 chars |
 | T1 timeout = not applied | 121 | 135 | 1 / 130 / 4 | 130/131 = 99.2% | 2,701 | 7,456,806 | unchanged |
 | T2 not applied only if visible evidence matches | 121 | 135 | 1 / 130 / 4 | 130/131 = 99.2% | 2,701 | 7,456,806 | unchanged |
 
@@ -105,13 +106,14 @@ Across the 20 audit episodes (frozen boundaries, `sensitivity/outputs/audit_samp
 | Attempts | 466 |
 | Attempts with an observation | 447 |
 | Final attempts with no observation (run ended) | 19 |
-| Observations that are syntax-check rejections | 447 |
+| Observations that are editor rejections at the syntax-check stage (incl. #12, where the linter crashed) | 447 |
 | Observations containing "DO NOT re-run the same failed edit command" | 447 |
 | Timeouts inside audited episodes | 0 |
 
 - The denominator for "all 447 rejection messages" is the 447 attempts that received an observation, out of 466 attempts. It is not the number of attempts.
+- Not every rejection was followed by another identical attempt: in #18 the fourth attempt was rejected and the agent then took a different action. In the other 19 episodes the final attempt received no observation because the run ended.
 - The #03 timeout is not among them. Under frozen boundaries it lies just before the audited episode, whose first attempt is message 100.
-- If the timeout is read as not applied (T1 or T2), #03 becomes messages 88–112. The audit sample would then have 472 attempts and 453 observations, made up of 452 syntax-check rejections (all with "DO NOT re-run") and 1 timeout. The claim would then read "all 452 rejection messages".
+- If the timeout is read as not applied (T1 or T2), #03 becomes messages 88–112. The audit sample would then have 472 attempts and 453 observations, made up of 452 editor rejections at the syntax-check stage (all with "DO NOT re-run") and 1 timeout. The claim would then read "all 452 rejection messages".
 
 ## 5. Where this adjudication departs from the review
 
@@ -125,14 +127,11 @@ Across the 20 audit episodes (frozen boundaries, `sensitivity/outputs/audit_samp
 - The effect of excluding unobserved final attempts was checked by Gemini on the 20 audit episodes only (all stay at 4 or more attempts). It was not recomputed across all 137 episodes.
 - Extraction recall is still unmeasured.
 - The sensitivity variants were chosen after seeing the results. They describe how much the numbers depend on definitions, and they are not tests.
-- Both reviews (Gemini, and this adjudication) are model-assisted. Neither replaces the human spot-check.
+- Both reviews (Gemini, and this adjudication) are model-assisted. Neither is human verification, and none was performed.
 
 ## 7. Release recommendation
 
-**Release after two conditions are met; no change to the confirmatory results is needed.**
-
-1. **Complete the human spot-check** using the regenerated sheet (`make spot-check-sheet`). The sheet now shows byte-identity and boundary warnings, then run `make spot-check-tally`.
-2. **Merge the README disclosure changes** (Finding range, the 447 denominator, three new limitations, and the review links).
+**Accepted by the owner on 29 Nov 2026.** No change to the confirmatory results is needed. The README carries the disclosure changes (Finding range, the 447 denominator, three new limitations, review links). The human spot-check is optional and not a publication gate; the README states that no human verification was performed. If one is done later, use the regenerated sheet (`make spot-check-sheet`), which shows byte-identity and boundary warnings, and `make spot-check-tally`.
 
 Public copy (posts, emails) should use wording that holds in every variant:
 - "about 6% of runs";

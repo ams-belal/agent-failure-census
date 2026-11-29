@@ -129,10 +129,10 @@ Only k = 4 is the frozen test; the other rows are shown for context.
 At k = 4, the 137 confirmatory episodes come from 121 trajectories (6.1% of the
 sample). 125 of the 132 missed episodes are in runs that ended at the context limit
 (`exit_context` or `submitted (exit_context)`); in 6 the run submitted a failing patch
-and in 1 it exited early. In 135 of the 137 episodes the edit was rejected by the
-editor's syntax check; in the other 2, by a usage error. In every audited episode the
-syntax-check rejection message also told the agent not to re-run the failed edit (see
-below), and the loop continued.
+and in 1 it exited early. In 135 of the 137 episodes the editor rejected the edit at
+its syntax-check stage; in the other 2 it returned a usage error. In every audited
+episode the syntax-check rejection message also told the agent not to re-run the
+failed edit (see below).
 
 **Compared with the earlier analysis** (`results/comparison.md`, generated): the
 exploratory sampling reproduces exactly (allocation and 1,343 tasks), and all 112
@@ -146,7 +146,7 @@ outcome split and k = 3 figures remain unexplained.
 
 **Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. One sentence in it was corrected on 29 Nov 2026 (see the note in the file). A second, independent model-assisted review of the same 20 episodes (`review/gemini_independent_review.md`) agreed on 99 of 100 episode-by-criterion checks, with 1 uncertainty and no disagreements, and raised the timeout and indentation points adjudicated in `review/adjudication.md`. Neither is a human review.
 
-**The instruction was already there.** The 20 audited episodes contain 466 attempts; 447 received an observation (the other 19 were final attempts cut off when the run ended). All 447 observations are syntax-check rejections, and in all 447 the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
+**The instruction was already there.** The 20 audited episodes contain 466 attempts; 447 received an observation (the other 19 were final attempts cut off when the run ended). All 447 observations are editor rejections at the syntax-check stage (in one episode, audit #12, that stage failed because the linter itself crashed), and in all 447 the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." Each audited episode still contains at least four identical attempts. Not every rejection was followed by another identical attempt: in #18 the fourth attempt was rejected and the agent then took a different action. In the other 19 episodes the final attempt received no observation because the run ended. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
 
 ## Waste estimate (confirmatory, missed episodes at k = 4)
 
@@ -196,8 +196,9 @@ The frozen pass test holds under every variant.
   leading indentation only, 1 also in line breaks). With exact comparison, 12 of them no
   longer qualify, 2 split and 2 shorten (`sensitivity/outputs/whitespace_difference_kinds.csv`).
   A guard built on the frozen rule would also block some indentation-fixing retries.
-- **An execution timeout ends a run.** `EXECUTION TIMED OUT` after an edit is not a
-  not-applied marker in the frozen rule. The sample has 33 such observations; in 3 the
+- **An execution timeout ends the detected episode.** `EXECUTION TIMED OUT` after an
+  edit is not a not-applied marker in the frozen rule, so the extractor closes the
+  episode there; the agent's trajectory continues. The sample has 33 such observations; in 3 the
   same edit was repeated immediately before and after. In 2 of these the frozen rule
   counts one loop as two k ≥ 4 episodes (audit #03 is one half). The next rejection shows
   the same original code and line count, which indicates the timed-out edit was not
@@ -281,8 +282,9 @@ scripts/audit_ai_assisted.py  independent audit script (reads raw parquet only)
 scripts/spot_check.py      human spot-check sheet and tally (review tooling only;
                            writes review/, never results/)
 sensitivity/               post-hoc sensitivity analyses and outputs (not confirmatory)
-review/                    independent model-assisted review, adjudication, human
-                           spot-check sheet and verdicts
+review/                    independent model-assisted review and its adjudication
+                           (the human spot-check sheet is generated locally by
+                           scripts/spot_check.py and is not committed)
 inputs/                    the earlier one-page PDF and missed-episode CSV
 ```
 

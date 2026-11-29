@@ -7,7 +7,7 @@ to show how much the counts depend on two definitional choices:
 
 - **Whitespace identity:** W0 frozen (collapse all whitespace), W1 keep leading
   indentation, W2 exact text (line endings only).
-- **Execution timeouts after an edit:** T0 frozen (ends the run), T1 counted as not
+- **Execution timeouts after an edit:** T0 frozen (ends the detected episode; the trajectory continues), T1 counted as not
   applied, T2 counted as not applied only when the next rejection shows the same
   original-code window and line count.
 
