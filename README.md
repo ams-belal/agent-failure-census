@@ -1,6 +1,8 @@
 # Failure census of public AI-agent traces: repeated identical edits
 
-Author: Belal (independent). Code: MIT. Data: CC-BY-4.0 (see `DATA_LICENSES.md`).
+Author: Ahmed Mohamed Sayed Belal (independent). Code: MIT. Data: CC-BY-4.0 (see `DATA_LICENSES.md`).
+
+**Running agents in production?** The same census can run on your own agent logs, on your machine. See [Run this census on your agents](#run-this-census-on-your-agents).
 
 ## Question
 
@@ -122,6 +124,11 @@ episodes are 132 here versus 128 in the CSV (126 matched). The comparison file l
 each difference, with an explanation where a computed check supports one; the PDF's
 outcome split and k = 3 figures remain unexplained.
 
+
+**Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. It is not a human review.
+
+**The instruction was already there.** In all 447 rejection messages in the audited episodes, the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. A written rule does not stop this loop.
+
 ## Waste estimate (confirmatory, missed episodes at k = 4)
 
 What the logs contain *after* the fourth identical attempt: agent turns, and characters
@@ -192,7 +199,7 @@ repository**; see `inputs/ai-agent-failure-census.pdf`.
 Requirements: Python ≥ 3.10, `curl`, `shasum`, `make`, ~1.2 GB free disk.
 
 ```sh
-git clone <this repo> agent-failure-census
+git clone https://github.com/ams-belal/agent-failure-census.git
 cd agent-failure-census
 make all
 ```
@@ -217,10 +224,24 @@ src/census/pipeline.py     cutoff tables, missed-episode CSV, waste, audit list
 src/census/compare.py      results/comparison.md
 data/samples/              row IDs (+ trace sha256) of both samples, sampling summary
 results/                   cutoff tables, episodes, missed_episodes_cutoff4.csv,
-                           waste_summary.json, comparison.md, audit.md
+                           waste_summary.json, comparison.md, audit.md,
+                           audit_ai_assisted.md (independent AI-assisted audit)
                            (*_exploratory files: same outputs for seed 42)
+scripts/audit_ai_assisted.py  independent audit script (reads raw parquet only)
 inputs/                    the earlier one-page PDF and missed-episode CSV
 ```
+
+## Run this census on your agents
+
+This repo shows the method on public traces. The same census can run on the logs of agents you operate:
+
+- which failures recur, how often, and whether anything in your stack catches them;
+- a rule frozen before testing and a confirmation on logs nobody has looked at, so a finding holds up;
+- what each failure class costs in agent turns and tokens.
+
+It runs on your machine. Your logs do not leave it: you receive the full report, and only the summary counts you approve are shared.
+
+To ask about it, open an issue titled "Census request" on this repository.
 
 ## Citation and credits
 
@@ -229,5 +250,5 @@ inputs/                    the earlier one-page PDF and missed-episode CSV
 - MAST-Data: Cemri et al., "Why Do Multi-Agent LLM Systems Fail?", NeurIPS 2025;
   `mcemri/MAST-Data` on Hugging Face, CC-BY-4.0.
 
-Full credits in `DATA_LICENSES.md`. To cite this repository: Belal, *Failure census of
+Full credits in `DATA_LICENSES.md`. To cite this repository: Ahmed Mohamed Sayed Belal, *Failure census of
 public AI-agent traces: repeated identical edits*, 2026, GitHub.
