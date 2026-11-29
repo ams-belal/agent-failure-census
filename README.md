@@ -2,7 +2,18 @@
 
 Author: Ahmed Mohamed Sayed Belal (independent). Code: MIT. Data: CC-BY-4.0 (see `DATA_LICENSES.md`).
 
-**Running agents in production?** The same census can run on your own agent logs, on your machine. See [Run this census on your agents](#run-this-census-on-your-agents).
+## Finding
+
+In a confirmatory sample of 2,000 public SWE-agent runs, drawn after the definitions
+were frozen (Llama 3.1 fine-tunes, one harness; see Method step 2 for one caveat),
+121 runs (6.1%) contain an episode in which the agent resubmits the same rejected edit
+to an unchanged file at least four times. Of the 133 such episodes with a caught or
+missed outcome, 132 are in runs that ended unresolved, 125 of them at the context
+limit. This measures how often the loop occurred and how those runs ended. It does not
+show that blocking the loop would have changed the outcome.
+
+**Running agents in production?** The same method can be applied to your own agent
+logs. See [Apply this method to your agents](#apply-this-method-to-your-agents).
 
 ## Question
 
@@ -28,8 +39,6 @@ a replay with the guard switched on.
    confirmatory run by a separate implementation had already produced results. Under
    these choices, 126 of that run's 128 missed episodes match row for row, and the test
    passes on all four criteria. See `results/comparison.md`.
-   Commit author metadata was rewritten on 29 Nov 2026 to change the name and email only;
-   commit contents and dates are unchanged.
 3. **Confirmation on unseen traces (seed 7).** A second 2,000-trace sample, with no
    row and no trace content shared with the first, is run through the same code.
 
@@ -111,11 +120,12 @@ records: `results/episodes_*.jsonl`.
 Only k = 4 is the frozen test; the other rows are shown for context.
 
 At k = 4, the 137 confirmatory episodes come from 121 trajectories (6.1% of the
-sample). 125 of the 132 missed runs ended at the context limit
-(`exit_context` or `submitted (exit_context)`); 6 submitted a failing patch and 1
-exited early. Each rejection message already tells
-the agent "DO NOT re-run the same failed edit command", so advice in the prompt did
-not stop these loops.
+sample). 125 of the 132 missed episodes are in runs that ended at the context limit
+(`exit_context` or `submitted (exit_context)`); in 6 the run submitted a failing patch
+and in 1 it exited early. In 135 of the 137 episodes the edit was rejected by the
+editor's syntax check; in the other 2, by a usage error. In every audited episode the
+syntax-check rejection message also told the agent not to re-run the failed edit (see
+below), and the loop continued.
 
 **Compared with the earlier analysis** (`results/comparison.md`, generated): the
 exploratory sampling reproduces exactly (allocation and 1,343 tasks), and all 112
@@ -129,7 +139,7 @@ outcome split and k = 3 figures remain unexplained.
 
 **Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. It is not a human review.
 
-**The instruction was already there.** In all 447 rejection messages in the audited episodes, the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. A written rule does not stop this loop.
+**The instruction was already there.** In all 447 rejection messages in the audited episodes, the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
 
 ## Waste estimate (confirmatory, missed episodes at k = 4)
 
@@ -230,20 +240,28 @@ results/                   cutoff tables, episodes, missed_episodes_cutoff4.csv,
                            audit_ai_assisted.md (independent AI-assisted audit)
                            (*_exploratory files: same outputs for seed 42)
 scripts/audit_ai_assisted.py  independent audit script (reads raw parquet only)
+scripts/spot_check.py      human spot-check sheet and tally (review tooling only;
+                           writes review/, never results/)
 inputs/                    the earlier one-page PDF and missed-episode CSV
 ```
 
-## Run this census on your agents
+## Apply this method to your agents
 
-This repo shows the method on public traces. The same census can run on the logs of agents you operate:
+This repository applies the method to public traces. The same method can be applied to
+the logs of agents you operate:
 
 - which failures recur, how often, and whether anything in your stack catches them;
 - a rule frozen before testing and a confirmation on logs nobody has looked at, so a finding holds up;
 - what each failure class costs in agent turns and tokens.
 
-It runs on your machine. Your logs do not leave it: you receive the full report, and only the summary counts you approve are shared.
+The code here parses SWE-agent editor commands. Another agent stack needs the
+extraction adapted to its log format; the method (frozen definitions, pass criteria
+set in advance, confirmation on unseen logs) carries over. Access, handling and
+deletion of your logs are agreed in writing before any work starts.
 
-To ask about it, open an issue titled "Census request" on this repository.
+Applying it to your agent can be scoped as part of an independent AI agent reliability
+assessment (fixed fee, from USD 1,500 per agent or workflow). Contact: [ams.belal@gmail.com](mailto:ams.belal@gmail.com?subject=Agent%20failure%20census).
+Enquiries are handled privately.
 
 ## Citation and credits
 
@@ -254,3 +272,8 @@ To ask about it, open an issue titled "Census request" on this repository.
 
 Full credits in `DATA_LICENSES.md`. To cite this repository: Ahmed Mohamed Sayed Belal, *Failure census of
 public AI-agent traces: repeated identical edits*, 2026, GitHub.
+
+## Repository notes
+
+Commit author metadata was rewritten on 29 Nov 2026 to change the name and email only;
+commit contents and dates are unchanged.
