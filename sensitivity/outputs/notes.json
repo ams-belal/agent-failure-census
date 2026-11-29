@@ -1,0 +1,6 @@
+{
+  "k4_episodes_with_flake8_internal_crash_rejection": 1,
+  "timeout_edit_observations_in_sample": 33,
+  "timeout_boundary_pattern_instances": 3,
+  "timeout_gate_passes": 3
+}

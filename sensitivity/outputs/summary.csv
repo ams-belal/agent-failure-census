@@ -1,0 +1,10 @@
+variant,whitespace,timeout,runs_with_k4_episode,runs_share_of_2000,episodes_k4,distinct_tasks_k4,caught,missed,unclear,missed_rate,missed_rate_pct,frozen_test_pass,missed_trajectories,waste_turns_total,waste_turns_median,waste_chars_total,waste_tokens_est_total,waste_dedup_turns,waste_dedup_chars
+W0_frozen+T0_frozen,W0_frozen,T0_frozen,121,0.0605,137,115,1,132,4,132/133,99.2,pass,116,2708,17.5,7476518,1869129.5,2426,6779849
+W0_frozen+T1_merge,W0_frozen,T1_merge,121,0.0605,135,115,1,130,4,130/131,99.2,pass,116,2701,18.0,7456806,1864201.5,2426,6779849
+W0_frozen+T2_gated,W0_frozen,T2_gated,121,0.0605,135,115,1,130,4,130/131,99.2,pass,116,2701,18.0,7456806,1864201.5,2426,6779849
+W1_indent+T0_frozen,W1_indent,T0_frozen,112,0.056,127,106,1,122,4,122/123,99.2,pass,107,2473,17.5,6719483,1679870.75,2215,6113591
+W1_indent+T1_merge,W1_indent,T1_merge,112,0.056,125,106,1,120,4,120/121,99.2,pass,107,2466,18.0,6699771,1674942.75,2215,6113591
+W1_indent+T2_gated,W1_indent,T2_gated,112,0.056,125,106,1,120,4,120/121,99.2,pass,107,2466,18.0,6699771,1674942.75,2215,6113591
+W2_exact+T0_frozen,W2_exact,T0_frozen,112,0.056,127,106,1,122,4,122/123,99.2,pass,107,2473,17.5,6719483,1679870.75,2215,6113591
+W2_exact+T1_merge,W2_exact,T1_merge,112,0.056,125,106,1,120,4,120/121,99.2,pass,107,2466,18.0,6699771,1674942.75,2215,6113591
+W2_exact+T2_gated,W2_exact,T2_gated,112,0.056,125,106,1,120,4,120/121,99.2,pass,107,2466,18.0,6699771,1674942.75,2215,6113591

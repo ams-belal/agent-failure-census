@@ -19,6 +19,9 @@ derived files it writes come from two datasets, both under
   excerpts of 20 trajectories (one agent message tail and one observation head per
   episode, at most 40 lines each, plus any attempt flagged as not identical) as
   evidence for the human spot-check.
+  `sensitivity/outputs/` and `review/` contain row identifiers, task IDs, message
+  indices and counts derived from the dataset; `review/gemini_independent_review.md`
+  quotes short marker strings and error messages.
 - Changes: none to the data. Derived counts and labels are produced by `src/census/`.
 
 ## mcemri/MAST-Data (MAD: Multi-Agent System Traces Dataset)

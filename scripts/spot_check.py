@@ -229,18 +229,27 @@ def episode_section(a: dict, rec: dict, data: dict) -> str:
         same = first_cmd and norm(edit_command(traj[p]["text"])) == norm(first_cmd)
         L.append(f"**Nearest earlier edit:** message {p}, same text as attempt 1: "
                  f"{'yes' if same else 'no'}; observation: {obs_summary(obs_after(p))}")
+        po = obs_after(p) or ""
+        if same and not any(m in po for _, m in FLAGS) and not po.lstrip().startswith("[File:"):
+            L.append("")
+            L.append("> **Boundary check:** the nearest earlier edit is the same command, and its "
+                     "observation is not a recognised not-applied marker (for example "
+                     "`EXECUTION TIMED OUT`). Under the frozen rule this ends the earlier run; see "
+                     "`review/adjudication.md` (timeout boundary).")
     else:
         L.append("**Nearest earlier edit:** none")
     L.append("")
     L.append("### Attempts")
     L.append("")
-    L.append("| # | msg | same text as attempt 1 | open file in observation | observation | "
-             "agent actions before next attempt |")
-    L.append("|---|---|---|---|---|---|")
+    L.append("| # | msg | same text as attempt 1 (frozen normalisation) | byte-identical to attempt 1 "
+             "| open file in observation | observation | agent actions before next attempt |")
+    L.append("|---|---|---|---|---|---|---|")
     for k, i in enumerate(att):
         cmd = edit_command(traj[i]["text"]) if traj[i]["role"] == "ai" else None
         same = "—" if k == 0 else ("yes" if cmd and first_cmd and norm(cmd) == norm(first_cmd)
                                    else "**NO**")
+        raw = "—" if k == 0 else ("yes" if cmd is not None and cmd == first_cmd
+                                  else "**NO (whitespace differs)**" if same == "yes" else "no")
         if cmd is None:
             same = "**no edit command**"
         o = obs_after(i)
@@ -248,14 +257,16 @@ def episode_section(a: dict, rec: dict, data: dict) -> str:
         between = [j for j in ai_idx if nxt is not None and i < j < nxt]
         acts = "; ".join(f"[{j}] {clip(command_line(traj[j]['text']), 60)}" for j in between) \
             or ("—" if nxt is not None else "(last attempt)")
-        L.append(f"| {k + 1} | {i} | {same} | `{open_file_in(o) if o else '—'}` | "
+        L.append(f"| {k + 1} | {i} | {same} | {raw} | `{open_file_in(o) if o else '—'}` | "
                  f"{clip(obs_summary(o), 80)} | {acts} |")
     L.append("")
     for k, i in enumerate(att[1:], 2):
         cmd = edit_command(traj[i]["text"]) if traj[i]["role"] == "ai" else None
-        if not (cmd and first_cmd and norm(cmd) == norm(first_cmd)):
-            L.append(f"<details><summary>Verbatim: attempt {k} (message {i}), flagged as "
-                     "not identical to attempt 1</summary>")
+        if not (cmd and first_cmd and cmd == first_cmd):
+            why = ("identical only after whitespace normalisation (check indentation)"
+                   if cmd and first_cmd and norm(cmd) == norm(first_cmd)
+                   else "not identical to attempt 1")
+            L.append(f"<details><summary>Verbatim: attempt {k} (message {i}), {why}</summary>")
             L.append("")
             L.append("~~~~~text")
             L.append(excerpt(traj[i]["text"] or "", 40, tail=True))

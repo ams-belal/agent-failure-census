@@ -1,0 +1,17 @@
+row_id,first_attempt,frozen_attempts,indent_preserving_attempts,difference_kind,distinct_raw_commands
+train-00000-of-00012.parquet:5856,20,4,dropped,leading-indentation-only,2
+train-00001-of-00012.parquet:2720,4,5,dropped,leading-indentation-only,2
+train-00002-of-00012.parquet:3101,52,35,dropped,leading-indentation-only,4
+train-00003-of-00012.parquet:3437,42,4,dropped,leading-indentation-only,2
+train-00003-of-00012.parquet:3583,64,29,dropped,leading-indentation-only,3
+train-00004-of-00012.parquet:589,38,10,6,leading-indentation-only,2
+train-00005-of-00012.parquet:3112,22,5,dropped,other(line breaks/blank lines),3
+train-00005-of-00012.parquet:3354,10,38,dropped,leading-indentation-only,5
+train-00006-of-00012.parquet:163,6,56,12,leading-indentation-only,2
+train-00006-of-00012.parquet:2545,20,10,dropped,leading-indentation-only,2
+train-00006-of-00012.parquet:2545,40,35,dropped,leading-indentation-only,2
+train-00009-of-00012.parquet:4959,28,5,dropped,leading-indentation-only,2
+train-00009-of-00012.parquet:4959,38,15,dropped,leading-indentation-only,2
+train-00009-of-00012.parquet:6198,42,7,dropped,leading-indentation-only,2
+train-00010-of-00012.parquet:5815,20,6,dropped,leading-indentation-only,3
+train-00011-of-00012.parquet:5319,10,4,dropped,leading-indentation-only,2

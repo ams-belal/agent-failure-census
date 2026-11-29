@@ -12,6 +12,13 @@ missed outcome, 132 are in runs that ended unresolved, 125 of them at the contex
 limit. This measures how often the loop occurred and how those runs ended. It does not
 show that blocking the loop would have changed the outcome.
 
+The exact counts depend on two definitional choices. In post-hoc sensitivity analyses
+on the same sample (not confirmatory), requiring identical indentation gives 112 runs
+(5.6%) and 127 episodes, and also treating execution timeouts as "not applied" gives
+125 episodes. In every variant, 99.2% of episodes with a caught or missed outcome are
+in unresolved runs (smallest denominator: 121). See
+[Sensitivity](#sensitivity-to-two-definitional-choices-post-hoc).
+
 **Running agents in production?** The same method can be applied to your own agent
 logs. See [Apply this method to your agents](#apply-this-method-to-your-agents).
 
@@ -137,9 +144,9 @@ each difference, with an explanation where a computed check supports one; the PD
 outcome split and k = 3 figures remain unexplained.
 
 
-**Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. It is not a human review.
+**Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. One sentence in it was corrected on 29 Nov 2026 (see the note in the file). A second, independent model-assisted review of the same 20 episodes (`review/gemini_independent_review.md`) agreed on 99 of 100 episode-by-criterion checks, with 1 uncertainty and no disagreements, and raised the timeout and indentation points adjudicated in `review/adjudication.md`. Neither is a human review.
 
-**The instruction was already there.** In all 447 rejection messages in the audited episodes, the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
+**The instruction was already there.** The 20 audited episodes contain 466 attempts; 447 received an observation (the other 19 were final attempts cut off when the run ended). All 447 observations are syntax-check rejections, and in all 447 the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." The agent repeated the edit anyway. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
 
 ## Waste estimate (confirmatory, missed episodes at k = 4)
 
@@ -161,6 +168,21 @@ turns and 6,779,849 characters (≈ 1.69 M tokens, estimate).
 This is the size of the logged tail, not a saving. With the guard on, the agent would
 do something else for those turns, which might cost as much or more.
 
+## Sensitivity to two definitional choices (post-hoc)
+
+Chosen after the confirmatory results and the independent review were seen; same
+confirmatory sample, unmodified extractor, frozen baseline reproduced exactly first.
+Not a confirmatory test. Details: `sensitivity/`, `review/adjudication.md`.
+
+| Definition | Runs | Episodes (k ≥ 4) | Caught / missed / unclear | Missed / (caught+missed) | Logged turns after 4th attempt (total) |
+|---|---|---|---|---|---|
+| Frozen (confirmatory) | 121 | 137 | 1 / 132 / 4 | 132/133 = 99.2% | 2,708 |
+| Timeouts read as not applied | 121 | 135 | 1 / 130 / 4 | 130/131 = 99.2% | 2,701 |
+| Indentation must match (or exact text) | 112 | 127 | 1 / 122 / 4 | 122/123 = 99.2% | 2,473 |
+| Both | 112 | 125 | 1 / 120 / 4 | 120/121 = 99.2% | 2,466 |
+
+The frozen pass test holds under every variant.
+
 ## Limitations
 
 - **Models**: Llama 3.1 fine-tunes only (8B, 70B, 405B; 70B is 93% of rows). Other
@@ -168,11 +190,27 @@ do something else for those turns, which might cost as much or more.
 - **One harness**: SWE-agent with an editor that lints each edit and reverts rejected
   ones. That rollback is what makes "unchanged file" observable here, and it is also
   what makes this loop so common. Harnesses that apply broken edits behave differently.
+- **Whitespace normalisation ignores indentation.** Edits that differ only in leading
+  indentation count as identical, although in Python that can be a real change. In 16
+  of the 137 confirmatory episodes some attempts are not byte-identical (15 differ in
+  leading indentation only, 1 also in line breaks). With exact comparison, 12 of them no
+  longer qualify, 2 split and 2 shorten (`sensitivity/outputs/whitespace_difference_kinds.csv`).
+  A guard built on the frozen rule would also block some indentation-fixing retries.
+- **An execution timeout ends a run.** `EXECUTION TIMED OUT` after an edit is not a
+  not-applied marker in the frozen rule. The sample has 33 such observations; in 3 the
+  same edit was repeated immediately before and after. In 2 of these the frozen rule
+  counts one loop as two k ≥ 4 episodes (audit #03 is one half). The next rejection shows
+  the same original code and line count, which indicates the timed-out edit was not
+  applied, but the rest of the file is not displayed. Reading these timeouts as not
+  applied gives 135 episodes and 130 missed.
+- **A broken linter counts as a rejection.** In at least 1 of the 137 episodes (audit #12) the
+  editor rejected the edit because the linter itself crashed. It counts under the frozen
+  rule because the editor reported the edit as not applied.
 - **Extraction recall is unmeasured.** Only editor `edit` commands are candidate
   edits. Loops of shell writes, or of `create`, are not counted. Running a script
   between attempts is assumed not to change the target; a script that rewrites the
   target would be missed by the write check.
-- **Precision is checked only automatically.** `results/audit.md` lists 20 random
+- **Precision is checked only by software and models.** `results/audit.md` lists 20 random
   confirmatory episodes for a manual spot-check that has **not** been done.
 - **Task-completion gains and real savings are unmeasured.** Blocking the fourth
   attempt might let some runs recover, or might not. Measuring that needs a replay of
@@ -242,6 +280,9 @@ results/                   cutoff tables, episodes, missed_episodes_cutoff4.csv,
 scripts/audit_ai_assisted.py  independent audit script (reads raw parquet only)
 scripts/spot_check.py      human spot-check sheet and tally (review tooling only;
                            writes review/, never results/)
+sensitivity/               post-hoc sensitivity analyses and outputs (not confirmatory)
+review/                    independent model-assisted review, adjudication, human
+                           spot-check sheet and verdicts
 inputs/                    the earlier one-page PDF and missed-episode CSV
 ```
 

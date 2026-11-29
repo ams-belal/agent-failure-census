@@ -1,5 +1,7 @@
 # AI-assisted audit: 20 confirmatory episodes (cutoff 4)
 
+> **Correction, 29 Nov 2026.** Point 4 below originally said that the last attempt in every run received no observation. That is false for #18, whose fourth attempt (message 18) received a rejection (message 19); the per-episode table already showed `rejected_obs=4` for #18. The corrected wording is in point 4. Two limitations of this audit, found by a later independent model-assisted review (`review/gemini_independent_review.md`) and adjudicated in `review/adjudication.md`: the script scanned forward from each recorded first attempt only, so it did not see that #03's run is preceded by identical attempts separated by an `EXECUTION TIMED OUT` observation; and it compared commands after whitespace normalisation only, so it did not report that #15, #16 and #17 repeat commands that differ in leading indentation. Neither changes a verdict under the frozen definitions. The verdicts and counts below are otherwise unchanged.
+
 **This is an AI-assisted check, not human review.** It was run by Claude (Anthropic), a different agent from the one that wrote the extractor, using an independent script (`scripts/audit_ai_assisted.py`) that reads the raw trajectories at the pinned revision. It does not import the repo's extraction code.
 
 ## Result
@@ -9,7 +11,7 @@
 1. The task ID matches the listed task.
 2. The message at the first listed index is an `edit L:M ... end_of_edit` command, and the listed number of attempts repeats it identically (whitespace-normalised, line range included).
 3. The open file before the first attempt, and in every rejection observation, is the listed target file.
-4. Every attempt that received an observation was rejected ("Your changes have NOT been applied"). The last attempt in each run received no observation because the run hit the context limit.
+4. Every attempt that received an observation was rejected ("Your changes have NOT been applied"). In 19 of the 20 runs the last attempt received no observation because the run hit the context limit; in #18 all four attempts received a rejection. *(Corrected 29 Nov 2026; the original sentence said this held for every run.)*
 5. No file-writing command appears between attempts.
 6. The outcome label follows from `target`: missed episodes have `target = False`; the one unclear episode (#20) has `target = True`.
 
