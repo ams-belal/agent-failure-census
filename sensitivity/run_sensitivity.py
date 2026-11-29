@@ -10,8 +10,8 @@ results and an independent review were seen:
                -> one space; trailing whitespace per line removed; line endings -> \\n
     W2_exact   command text compared exactly; only line endings normalised to \\n
   Timeout (an edit whose observation is "EXECUTION TIMED OUT")
-    T0_frozen  not a not-applied marker: the detected episode ends there (the
-               agent's trajectory continues)
+    T0_frozen  not a not-applied marker: the detected episode ends there (not
+               necessarily the agent's trajectory)
     T1_merge   counted as not applied: the run continues across the timeout
     T2_gated   counted as not applied only when the next identical attempt's rejection
                shows the same "original code before your edit" window and the same total

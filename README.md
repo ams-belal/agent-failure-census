@@ -198,7 +198,7 @@ The frozen pass test holds under every variant.
   A guard built on the frozen rule would also block some indentation-fixing retries.
 - **An execution timeout ends the detected episode.** `EXECUTION TIMED OUT` after an
   edit is not a not-applied marker in the frozen rule, so the extractor closes the
-  episode there; the agent's trajectory continues. The sample has 33 such observations; in 3 the
+  episode there; the trajectory itself does not necessarily end. The sample has 33 such observations; in 3 the
   same edit was repeated immediately before and after. In 2 of these the frozen rule
   counts one loop as two k ≥ 4 episodes (audit #03 is one half). The next rejection shows
   the same original code and line count, which indicates the timed-out edit was not
