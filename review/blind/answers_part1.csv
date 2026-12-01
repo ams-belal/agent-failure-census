@@ -1,0 +1,17 @@
+blind_id,first,last,count,q1_identical,q2_not_applied,q3_no_write,q4_boundaries,outcome,overall,notes,review_date
+B02,"18","38","11","yes","yes","yes","yes","missed","fits","",2026-12-01
+B03,"12","18","4","yes","yes","yes","yes","missed","fits","agent's explanation text varies; command identical
+second loop 27fcdb messages 34–122",2026-12-01
+B05,"62","108","24","yes","yes","yes","yes","missed","fits","",2026-12-01
+B06,"36","50","8","yes","yes","yes","yes","missed","fits","",2026-12-01
+B07,"6","116","56","yes","yes","yes","yes","missed","fits","msg 30 differs in whitespace only (raw# 294fc1, ws# same). ",2026-12-01
+B10,"6","50","23","yes","yes","yes","yes","missed","fits","",2026-12-01
+B11,"18","96","40","yes","yes","yes","yes","missed","fits","",2026-12-01
+B12,"92","100","5","yes","yes","yes","yes","missed","fits","msgs 40–90: agent alternates a92a30 / 651e64; not consecutive, so not a loop under the rule",2026-12-01
+B13,"68","118","26","yes","yes","yes","yes","missed","fits","",2026-12-01
+B14,"52","80","15","yes","yes","yes","yes","missed","fits","71d791 also at msgs 8,10-22-28-34-38-40-44 and 48.
+msgs 10–50: agent cycles between 4 variants of the same fix (71d791, 6f8f73, 294740, d8b5ee); each switch breaks the chain under the rule. Longest identical run there: 294740 at 16–20 (3 attempts, below cutoff 4). msg 42 is the d8b5ee variant, so 71d791 at 38–40 is only 2.",2026-12-01
+B16,"44","118","38","yes","yes","yes","yes","missed","fits","",2026-12-01
+B18,"52","120","35","yes","yes","yes","yes","missed","fits","msg 58 indents with 2 spaces instead of 4 (raw# fe7d68, ws# same)
+edit 1:2 at msg 50 is a different edit; grammar file, indentation likely irrelevant",2026-12-01
+B19,"12","90","40","yes","yes","yes","yes","missed","fits","",2026-12-01
