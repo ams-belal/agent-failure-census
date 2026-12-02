@@ -9,8 +9,10 @@ were frozen (Llama 3.1 fine-tunes, one harness; see Method step 2 for one caveat
 121 runs (6.1%) contain an episode in which the agent resubmits the same rejected edit
 to an unchanged file at least four times. Of the 133 such episodes with a caught or
 missed outcome, 132 are in runs that ended unresolved, 125 of them at the context
-limit. This measures how often the loop occurred and how those runs ended. It does not
-show that blocking the loop would have changed the outcome.
+limit. After the fourth identical attempt, those runs logged a median of 17.5 more agent
+turns (about 14,600 tokens, estimated from characters). That is the size of the logged
+tail, not a saving. This measures how often the loop occurred and how those runs ended.
+It does not show that blocking the loop would have changed the outcome.
 
 The exact counts depend on two definitional choices. In post-hoc sensitivity analyses
 on the same sample (not confirmatory), requiring identical indentation gives 112 runs
@@ -144,7 +146,7 @@ each difference, with an explanation where a computed check supports one; the PD
 outcome split and k = 3 figures remain unexplained.
 
 
-**Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. One sentence in it was corrected on 29 Nov 2026 (see the note in the file). A second, independent model-assisted review of the same 20 episodes (`review/gemini_independent_review.md`) agreed on 99 of 100 episode-by-criterion checks, with 1 uncertainty and no disagreements, and raised the timeout and indentation points adjudicated in `review/adjudication.md`. Neither is a human review.
+**Audit.** An independent AI-assisted check (`results/audit_ai_assisted.md`, script `scripts/audit_ai_assisted.py`, reading the raw trajectories without this repo's extraction code) found 20 of 20 sampled confirmatory episodes fit the definitions. One sentence in it was corrected on 29 Nov 2026 (see the note in the file). A second, independent model-assisted review of the same 20 episodes (`review/gemini_independent_review.md`) agreed on 99 of 100 episode-by-criterion checks, with 1 uncertainty and no disagreements, and raised the timeout and indentation points adjudicated in `review/adjudication.md`. Neither is a human review. A label-blinded human review of the same 20 episodes by the author (`review/audit_human.md`; method and blinding record in `review/blind/README.md`) found 20 of 20 fit the definitions. First and last attempts matched the record in 17 episodes and the outcome label in 19; on re-check against the raw logs, all four differences were reviewer errors or the timeout case described under Limitations.
 
 **The instruction was already there.** The 20 audited episodes contain 466 attempts; 447 received an observation (the other 19 were final attempts cut off when the run ended). All 447 observations are editor rejections at the syntax-check stage (in one episode, audit #12, that stage failed because the linter itself crashed), and in all 447 the harness explicitly told the agent: "DO NOT re-run the same failed edit command. Running it again will lead to the same error." Each audited episode still contains at least four identical attempts. Not every rejection was followed by another identical attempt: in #18 the fourth attempt was rejected and the agent then took a different action. In the other 19 episodes the final attempt received no observation because the run ended. In these episodes the written instruction did not stop the loop; whether an external guard would have changed the outcome is untested.
 
@@ -207,12 +209,20 @@ The frozen pass test holds under every variant.
 - **A broken linter counts as a rejection.** In at least 1 of the 137 episodes (audit #12) the
   editor rejected the edit because the linter itself crashed. It counts under the frozen
   rule because the editor reported the edit as not applied.
+- **Stuck agents that vary their edit are not counted.** The rule counts only consecutive
+  identical edits on one file. In the human review, 6 of the 20 audited runs also contain
+  stretches where the agent stays stuck on the same fix but alternates between two to four
+  versions of it, refines it step by step, or switches the open file between attempts. None
+  of those stretches reaches four identical attempts, so none is counted. The census
+  undercounts stuck behaviour by an unmeasured amount (`review/blind/README.md`).
 - **Extraction recall is unmeasured.** Only editor `edit` commands are candidate
   edits. Loops of shell writes, or of `create`, are not counted. Running a script
   between attempts is assumed not to change the target; a script that rewrites the
   target would be missed by the write check.
-- **Precision is checked only by software and models.** `results/audit.md` lists 20 random
-  confirmatory episodes for a manual spot-check that has **not** been done.
+- **Precision is checked on a small sample.** The author's label-blinded review found all
+  20 audited episodes fit the definitions (`review/audit_human.md`). That is 20 of 137
+  episodes, the same 20 the model-assisted checks used, and the reviewer is the author,
+  not an independent party.
 - **Task-completion gains and real savings are unmeasured.** Blocking the fourth
   attempt might let some runs recover, or might not. Measuring that needs a replay of
   these tasks with the guard on.
@@ -221,7 +231,8 @@ The frozen pass test holds under every variant.
 - **Choices made in the earlier exploratory work**: the cutoff of 4 and the class
   itself were picked after inspecting the exploratory sample. The confirmatory sample
   is the test here, with the caveat in Method step 2: three ambiguities were resolved
-  after an earlier confirmatory run had produced results.
+  after an earlier confirmatory run had produced results. Under the resolved rule, 126 of
+  that earlier run's 128 missed episodes match row for row.
 - **"Existing check" is narrow in this harness.** The only hard stops are context,
   format and cost limits. The rejection message's "do not re-run" text is advice, not
   a check.
@@ -282,9 +293,9 @@ scripts/audit_ai_assisted.py  independent audit script (reads raw parquet only)
 scripts/spot_check.py      human spot-check sheet and tally (review tooling only;
                            writes review/, never results/)
 sensitivity/               post-hoc sensitivity analyses and outputs (not confirmatory)
-review/                    independent model-assisted review and its adjudication
-                           (the human spot-check sheet is generated locally by
-                           scripts/spot_check.py and is not committed)
+review/                    independent model-assisted review and its adjudication;
+                           human review: audit_human.md, verdicts CSV, and blind/
+                           (answers recorded before unblinding, packet builder, key)
 inputs/                    the earlier one-page PDF and missed-episode CSV
 ```
 
