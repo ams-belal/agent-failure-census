@@ -1,0 +1,8 @@
+blind_id,first,last,count,q1_identical,q2_not_applied,q3_no_write,q4_boundaries,outcome,overall,notes,review_date
+B01,"8","94","44","yes","yes","yes","yes","missed","fits","",2026-12-02
+B04,"88","112","13","yes","yes","yes","yes","missed","fits","",2026-12-02
+B08,"14","60","24","yes","yes","yes","yes","missed","fits","msgs 8–10 e62e3a ×2, then 12 01ff9a (return value changed), then 14 onward d1917e (params block added). Stuck on to_lockfile from msg 8; identical loop only from 14.",2026-12-02
+B09,"32","42","6","yes","yes","yes","yes","missed","fits","",2026-12-02
+B15,"22","62","21","yes","yes","yes","yes","missed","fits","msgs 14–20: three earlier versions of the same fix (332939 ×1; f2bdc3 at 16–18 ×2, closing quotes moved to own line; ec9d2c at 20, ENUMS section dropped). None reaches 4.",2026-12-02
+B17,"20","30","6","yes","yes","yes","yes","missed","fits","msgs 20/22/24 identical under the whitespace rule (ws# 3ac2cd) but differ in indentation: 4 / 0 / 2 spaces. Python file, so these are genuinely different edits; the agent was varying indentation, not blindly repeating. Under exact comparison the loop would start at 24.",2026-12-02
+B20,"28","102","38","yes","yes","yes","yes","missed","fits","",2026-12-02
