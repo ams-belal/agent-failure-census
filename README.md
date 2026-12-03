@@ -314,7 +314,7 @@ set in advance, confirmation on unseen logs) carries over. Access, handling and
 deletion of your logs are agreed in writing before any work starts.
 
 Applying it to your agent can be scoped as part of an independent AI agent reliability
-assessment (fixed fee, from USD 1,500 per agent or workflow). Contact: [ams.belal@gmail.com](mailto:ams.belal@gmail.com?subject=Agent%20failure%20census).
+assessment. Contact: [ams.belal@gmail.com](mailto:ams.belal@gmail.com?subject=Agent%20failure%20census).
 Enquiries are handled privately.
 
 ## Citation and credits
